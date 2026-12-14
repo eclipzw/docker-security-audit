@@ -1,0 +1,8 @@
+﻿"Container","User","Privileged","Memory","Ports","Socket","Filesystem"
+"audit-demo","10001:10001","OK","64 MB","NOT PUBLISHED","OK","READ ONLY"
+"terraform-lab-proxy","ROOT","OK","NO LIMIT","LOCAL ONLY","OK","WRITABLE"
+"terraform-lab-web1","ROOT","OK","NO LIMIT","NOT PUBLISHED","OK","WRITABLE"
+"terraform-lab-web2","ROOT","OK","NO LIMIT","NOT PUBLISHED","OK","WRITABLE"
+"infra-monitor-dashboard-1","monitoruser","OK","NO LIMIT","LOCAL ONLY","OK","WRITABLE"
+"infra-monitor-monitor-1","monitoruser","OK","NO LIMIT","NOT PUBLISHED","OK","WRITABLE"
+"infra-monitor-demo-1","monitoruser","OK","NO LIMIT","NOT PUBLISHED","OK","WRITABLE"
