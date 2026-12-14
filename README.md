@@ -1,36 +1,32 @@
 ﻿# Docker Security Audit
 
-J'ai créé ce script PowerShell pour apprendre à automatiser certains contrôles de sécurité sur des conteneurs Docker.
+Script PowerShell permettant de récupérer et d'analyser la configuration des conteneurs Docker actifs.
 
-## Fonctionnement
-
-Le script récupère la configuration des conteneurs actifs avec Docker Inspect et analyse plusieurs éléments :
+## Contrôles effectués
 
 - Utilisateur configuré
 - Mode privilégié
 - Limite de mémoire
 - Ports publiés
 - Montage du socket Docker
-- Système de fichiers en lecture seule
+- Système de fichiers
 
-Les résultats sont affichés dans le terminal et enregistrés au format CSV et JSON.
-
-## Utilisation
-
-Docker doit être installé et démarré.
+## Exécution
 
     powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\audit.ps1
 
-## Tests
+Les rapports sont générés au format CSV et JSON.
 
-J'ai testé le script sur mes conteneurs Docker en local.
+## Exemple d'audit
 
-J'ai également ajouté 12 tests automatisés pour vérifier les différents contrôles.
+J'ai utilisé mes projets Infra Monitor et Terraform Docker Lab pour tester le script.
 
-    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\tests\test-audit.ps1
+L'audit a notamment identifié des conteneurs configurés en root et sans limite de mémoire.
 
-## Ce que j'ai appris
+J'ai ensuite comparé ces résultats avec un conteneur configuré avec un utilisateur non-root et une limite de mémoire.
 
-Ce projet m'a permis de pratiquer le scripting PowerShell, la manipulation de données JSON et la sécurité des conteneurs.
+[Voir le rapport](docs/demo-audit.csv)
 
-Le script vérifie certaines configurations de Docker. Il ne s'agit pas d'un scanner de vulnérabilités.
+Le script dispose également de 12 tests automatisés.
+
+Il s'agit d'un audit de configuration basique, pas d'un scanner de vulnérabilités.
